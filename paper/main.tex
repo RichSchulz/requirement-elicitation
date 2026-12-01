@@ -99,9 +99,8 @@ preferences or whether better elicitation closes the gap.
 To answer that question, \secref{sec:model} presents a model of requirement
 elicitation and contracting after a free trial, and \secref{sec:design}
 outlines a randomized field experiment that Aarti Malik (MIT) and I plan to run in
-Punjab, India, together with a voice AI tool that plays a business owner to
-train and measure student developers' elicitation skill and our empirical
-strategy. In an initial validation with the first seven students to pilot the
+Punjab, India---including a voice AI tool that plays a business owner to train
+and measure elicitation skill, along with our empirical strategy. In an initial validation with the first seven students to pilot the
 tool in our course, actively elicited latent facts rise from 1.14 to 2.71 out
 of five after roughly 35 minutes of practice ($+1.57$, SE~0.95). In the field experiment, teams
 of college students build custom software for local businesses. Unlike in a typical
@@ -236,9 +235,9 @@ inherently hard to specify, columns~(2), (4), and~(6) add fixed effects
 for the task's rated ex-ante specifiability and log post length. The hiring
 gap shrinks to 6.8 percentage points (SE~3.3), while the within-client gaps
 after hiring stay about the same:
-$+3.4$ percentage points for underpayment (SE~1.3) and $+3.6$ percentage
-points for unfinished delivery (SE~1.1), with linear slopes of $+0.0041$ and
-$+0.0042$ per score point.
+3.4 percentage points for underpayment (SE~1.3) and 3.6 percentage
+points for unfinished delivery (SE~1.1), with linear slopes of 0.0041 and
+0.0042 per score point.
 
 Even within the same client and among tasks equally specifiable in
 principle, a client may write a sparser post when they are less committed to
@@ -255,8 +254,8 @@ the experiment:
   \item \emph{Dispersed bids and low hiring rates.} Even among experienced
     Indian bidders (50 or more past reviews) reading the same fixed-price post,
     quoted prices vary widely: the highest bid is typically 3.7 times the
-    lowest. Three-quarters of posts never end in a hire (another 12 percent
-    receive an offer that is withdrawn or turned down). Both patterns are
+    lowest. Three-quarters of posts never end in a hire (including 12 percent
+    that receive an offer which is withdrawn or turned down). Both patterns are
     consistent with bidders pricing different interpretations of an incomplete
     brief, though they also reflect bidder cost differences and low buyer
     intent.
@@ -273,7 +272,8 @@ the experiment:
     percent of reviewed fixed-price jobs are paid less than agreed or nothing
     at all, and clients mark 83 percent of unpaid jobs as incomplete compared
     with 0.3 percent of jobs paid as agreed. Misaligned specifications are one
-    likely cause of such breakdowns, though other explanations are possible.
+    likely cause of such breakdowns, alongside developer non-delivery or quality
+    failures.
   \item \emph{Reputation barriers for new developers from India.} A bidder
     from India with no prior reviews wins 3.4 of every 1,000 bids, half the
     rate of one with one to five reviews (7.3), whereas bidders from other
@@ -426,9 +426,8 @@ reasons. First, small business owners commission custom software rarely,
 whereas developers work with many clients over their careers, so elicitation
 skill is worth more in the hands of sellers. Doctors, architects, and
 consultants are in the same position: they learn to draw out what one-off
-clients need. Second, now that coding agents make building cheap, what
-entry-level student developers lack is experience with clients more than
-coding ability.
+clients need. Second, as coding agents make building cheaper, client-facing
+experience becomes a larger bottleneck for entry-level student developers.
 Training randomly selected developer teams gives them simulated client
 experience while random matching to local businesses holds the buyer side
 fixed.
@@ -493,14 +492,11 @@ short, practical answers and not to volunteer private facts or coach the
 student.
 
 Each call is transcribed automatically, and an LLM-based grader evaluates the
-transcript against the case rubric: it scores which latent facts were actively
-drawn out by clarifying questions (separating elicited facts from any facts
-the voice model volunteered unprompted) and shows what was missed alongside
+transcript against the case rubric: it identifies which latent facts were
+actively drawn out by clarifying questions and shows what was missed alongside
 the questions that would have uncovered it. Immediately after each call,
 before seeing feedback or the transcript, the student also writes a brief
-specification note summarizing the client's requirements, allowing us to check
-as a secondary outcome how much of what was uncovered in conversation carries
-over into a written brief.
+specification note summarizing the client's requirements.
 
 \paragraph{Measuring $\hat\theta$.} To separate elicitation from recall
 and note-taking, which transcription and coding tools can now largely do for
@@ -566,10 +562,9 @@ their results, graded by GPT-6.1~Sol. Training took a median of 35 minutes
 (range 23--48), including the short written guide, two practice calls with
 written notes, and feedback after each call. Actively elicited latent facts
 (out of five) rise from 1.14 before practice to 2.71 after practice ($+1.57$,
-SE~0.95, or $+0.31$ on the 0--1 $\hat\theta$ scale), question credit---scoring
-strong and partial clarifying questions at~1 and~0.5---rises from 1.71 to 3.00
-($+1.29$, SE~0.96), and latent facts recorded in the post-call written note rise
-from 0.36 to 0.93 ($+0.57$, SE~0.43). An independent second grader
+SE~0.95, or $+0.31$ on the 0--1 $\hat\theta$ scale), question credit rises
+from 1.71 to 3.00 ($+1.29$, SE~0.96), and latent facts recorded in the
+post-call written note rise from 0.36 to 0.93 ($+0.57$, SE~0.43). An independent second grader
 (MiniMax-M3.1-Flash) agreed with GPT-6.1~Sol on 66 of 70 fact classifications
 and gives a gain of $+1.29$ (SE~0.87). Because this
 within-student pilot has a small sample and cannot separate practice gains from
@@ -592,7 +587,7 @@ not told which teams received training. The team interviews the owner, writes
 the initial specification $W_1$, and builds a first version. Next, the team
 shows the prototype to the owner, records feedback and requested edits, asks
 clarifying questions to confirm the agreed changes in a revised specification
-$W_2$, and delivers the updated tool within two weeks as a free trial, during
+$W_2$, and delivers the updated tool for a two-week free trial, during
 which we log usage. Even though price is set after the trial, $W_1$ and $W_2$
 record what was agreed at each step, so comparing them tracks post-prototype
 revisions, and at prototype review and after the trial we ask both sides
@@ -606,22 +601,22 @@ and~\hyperref[pred:3]{\ref*{pred:3}} directly.
 observe the full set $S$ of an owner's requirements, and small revisions
 between $W_1$ and $W_2$ are ambiguous: they can mean either that the team got
 the first specification right or that it missed problems in both rounds
-(\secref{sec:model}). A research assistant may also miss some needs, and
-seeing the prototype can change what owners realize they want. We therefore
-test whether training raises specification completeness on the voice tool,
-where all five articulated and five latent requirements are known by
-design, and conduct a post-trial audit in a random subsample of field
-businesses to check how many operational needs remain unmet. A research
-assistant reviews what was delivered in $W_2$, asks a fixed list of questions
-to identify remaining problems or missing features, and asks the owner how
-much each unmet need matters, whether they already knew about it before the
-build or only realized it during the trial, and whether they ever mentioned it
-to the team. In this way, we ask owners to distinguish retrospectively between
-pre-existing latent needs that were never drawn out, needs that were mentioned
-but not built, and needs that only emerged during use.
+(\secref{sec:model}). We therefore test whether training raises specification
+completeness on the voice tool, where all five articulated and five latent
+requirements are known by design, and conduct a post-trial audit in a random
+subsample of field businesses to check how many operational needs remain unmet.
+In the audit, a research assistant reviews what was delivered in $W_2$, asks a
+fixed list of questions to identify remaining problems or missing features, and
+asks the owner how much each unmet need matters, whether they already knew about
+it before the build or only realized it during the trial, and whether they ever
+mentioned it to the team. Although a research assistant may still miss some
+needs and seeing the prototype can shape what owners recall wanting, this
+retrospective classification separates pre-existing latent needs that were never
+drawn out from needs that were mentioned but not built and needs that only
+emerged during use.
 
 \paragraph{Estimation and mechanism checks.} For each field outcome $Y_i$
-(unmet needs found in the post-trial visit, usage during the free trial,
+(unmet needs found in the post-trial audit, usage during the free trial,
 whether the owner pays, and revenue with non-adopters counted as zero), we
 estimate the intent-to-treat (ITT) effect of training assignment
 $Z_i \in \{0, 1\}$ with fixed effects $\gamma_{s(i)}$ for randomization strata
@@ -652,7 +647,7 @@ harder on the build.\footnote{Students access Claude Code through a centrally
 managed Claude Enterprise plan, which provides account-level usage logs.}
 Third, usage during the two-week free trial is logged
 before any price is discussed, which separates product fit from persuasion at
-the end of the trial. Fourth, the post-trial visit checks whether trained
+the end of the trial. Fourth, the post-trial audit checks whether trained
 teams leave fewer pre-existing needs unmet. More build effort alone cannot
 close that gap if the needs were never elicited.
 
