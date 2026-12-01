@@ -196,27 +196,23 @@ incomplete by the client rises from 4.1 to 14.3 percent
 \singlespacing
 \caption{\small Specification incompleteness and contracting outcomes on Freelancer.com}
 \label{tab:open_space_reg}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
+\small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
 \toprule
- & \multicolumn{2}{c}{\textbf{Panel A: Hiring}} & \multicolumn{4}{c}{\textbf{Panel B: Ex-post failure (repeat clients)}} \\
- & \multicolumn{2}{c}{(bid sample)} & \multicolumn{2}{c}{Paid $<$ agreed} & \multicolumn{2}{c}{Incomplete} \\
+ & \multicolumn{2}{c}{Bid sample} & \multicolumn{4}{c}{Repeat-client fixed-price hires} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-7}
+ & \multicolumn{2}{c}{\textbf{Hired}} & \multicolumn{2}{c}{\textbf{Paid $<$ agreed}} & \multicolumn{2}{c}{\textbf{Marked incomplete}} \\
 \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
  & (1) & (2) & (3) & (4) & (5) & (6) \\
 \midrule
-\multicolumn{7}{@{}l}{\emph{Specification 1: Incompleteness bins (omitted: Low, 0--5)}} \\
-Medium (6--9) & $-0.092$ & $-0.072$ & $+0.008$ & $+0.009$ & $+0.011$ & $+0.014$ \\
+Medium incompleteness (6--9) & $-0.092$ & $-0.072$ & 0.008 & 0.009 & 0.011 & 0.014 \\
  & (0.028) & (0.029) & (0.007) & (0.008) & (0.006) & (0.007) \\
-High (10+) & $-0.098$ & $-0.068$ & $+0.036$ & $+0.034$ & $+0.034$ & $+0.036$ \\
+\addlinespace[3pt]
+High incompleteness (10+) & $-0.098$ & $-0.068$ & 0.036 & 0.034 & 0.034 & 0.036 \\
  & (0.031) & (0.033) & (0.013) & (0.013) & (0.011) & (0.011) \\
-\addlinespace
-\multicolumn{7}{@{}l}{\emph{Specification 2: Linear incompleteness score (separate regression)}} \\
-Incompleteness score & $-0.0120$ & $-0.0076$ & $+0.0038$ & $+0.0041$ & $+0.0034$ & $+0.0042$ \\
- & (0.0035) & (0.0039) & (0.0013) & (0.0015) & (0.0012) & (0.0012) \\
 \midrule
 Mean in Low (0--5) & 0.402 & 0.402 & 0.073 & 0.073 & 0.041 & 0.041 \\
-Task type, effort, time FE & Yes & Yes & Yes & Yes & Yes & Yes \\
 Budget decile FE & Yes & Yes & No & No & No & No \\
 Client FE & No & No & Yes & Yes & Yes & Yes \\
 Specifiability FE \& length & No & Yes & No & Yes & No & Yes \\
@@ -225,7 +221,7 @@ Observations & 2,211 & 2,211 & 10,313 & 10,313 & 10,313 & 10,313 \\
 \end{tabular*}
 \par\smallskip
 \begin{minipage}{\textwidth}\scriptsize
-\emph{Notes:} Each column reports two OLS regressions (bins in Specification~1; linear score in Specification~2) on software posts through June 2025. Columns~(1)--(2) use the monthly bid sample (January 2022--June 2025), where the outcome equals one if any bid was awarded; controls are task-type, estimated-effort, budget-decile, and half-year fixed effects, with HC1 robust standard errors in parentheses. Columns~(3)--(6) use reviewed fixed-price software hires in the repeat-client panel (2019--June 2025; 672 clients), controlling for client, task-type, estimated-effort, and year fixed effects, with standard errors clustered by client. Columns~(2), (4), and~(6) add fixed effects for the task's rated ex-ante specifiability (1--5) and log post character length. Raw High-versus-Low differences are $-0.243$ (SE~0.023) for hiring, $+0.127$ (SE~0.022) for paid less than 95 percent of the agreed bid, and $+0.102$ (SE~0.018) for marked incomplete.
+\emph{Notes:} OLS regressions of contracting outcomes on post incompleteness bins (omitted: Low, 0--5) for software posts through June 2025. All columns include task-type, estimated-effort, and time fixed effects (half-year in columns~1--2; year in columns~3--6). Columns~(1)--(2) use the monthly bid sample (January 2022--June 2025), where the outcome equals one if any bid was awarded, with HC1 robust standard errors in parentheses. Columns~(3)--(6) use reviewed fixed-price software hires in the repeat-client panel (2019--June 2025; 672 clients), with standard errors clustered by client. Columns~(2), (4), and~(6) add fixed effects for the task's rated ex-ante specifiability (1--5) and log post character length. Raw High-versus-Low differences are $-0.243$ (SE~0.023) for hiring, $0.127$ (SE~0.022) for paid less than 95 percent of the agreed bid, and $0.102$ (SE~0.018) for marked incomplete. Using the linear incompleteness score instead of bins, the full-control slopes in columns~(2), (4), and~(6) are $-0.0076$ (SE~0.0039), $0.0041$ (SE~0.0015), and $0.0042$ (SE~0.0012).
 \end{minipage}
 \end{table}
 
@@ -501,7 +497,7 @@ questions or pitched software prematurely. The model is instructed to give
 short, practical answers and not to volunteer private facts or coach the
 student.
 
-Students do not have to take notes during the call. An LLM-based grader evaluates the call
+Each call is transcribed automatically, and an LLM-based grader evaluates the
 transcript against the case rubric: it scores which latent facts were actively
 drawn out by clarifying questions (separating elicited facts from any facts
 the voice model volunteered unprompted) and shows what was missed alongside
