@@ -1,10 +1,12 @@
 \documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
 \usepackage[margin=1.25in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage[authoryear,round]{natbib}
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage[flushleft]{threeparttable}
 \usepackage{enumitem}
 \setlist{leftmargin=*}
 \usepackage{setspace}
@@ -17,8 +19,9 @@
 
 \title{Where Do Incomplete Contracts Come From?\\
 Requirement Elicitation in Custom Software}
-\author{Richard Schulz}
-\date{November 2026\\[0.4em]
+\author{Richard Schulz\\[0.25em]
+{\normalsize ETH Zurich \quad \texttt{rschul@ethz.ch}}}
+\date{December 2026\\[0.4em]
 {\normalsize\href{https://richschulz.github.io/requirement-elicitation/paper/main.pdf}{[Click here for the latest version]}}}
 
 \begin{document}
@@ -40,9 +43,9 @@ asks the right question. Higher elicitation skill brings more latent needs into
 the product, raising paid adoption and expected revenue once the buyer tries it
 and the two agree on a price. To test these predictions, I present the design
 of a randomized field experiment in Punjab, India, using a voice AI tool that
-plays a business owner to train and measure elicitation skill: student teams
-are randomly assigned to practice with the tool before being matched to local
-businesses to build custom software.
+plays a business owner to train and measure elicitation skill, along with
+preliminary pilot results: student teams are randomly assigned to practice with
+the tool before being matched to local businesses to build custom software.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -98,7 +101,7 @@ elicitation and contracting after a free trial, and \secref{sec:design}
 outlines a randomized field experiment that Aarti Malik and I plan to run in
 Punjab, India, together with the training intervention (a voice AI tool that
 plays a business owner to train and measure student developers' elicitation
-skill) and the empirical strategy. In the experiment, teams of college
+skill), preliminary pilot results, and the empirical strategy. In the experiment, teams of college
 students build custom software for local businesses. Unlike in a typical
 freelance job, the teams build first, give the tool to the owner as a free
 trial, and ask for payment afterward. Agreeing on price after a trial lets
@@ -140,7 +143,7 @@ wrong guess would be to rework (low~=~1, medium~=~2, high~=~3). A post's
 \emph{incompleteness score} sums the rework-cost weights across unsettled,
 non-inferable, multi-option decisions. Across the 11,141 posts, the score
 averages 7.52 (SD~3.75, median~8, IQR~5--10), corresponding to 2.98 open
-decisions per post, 1.68 of them with a high rework cost. Scoring a random 250
+decisions per post, 1.68 of them with a high rework cost. Scoring a random 179
 of these posts a second time with the same model, grouped into new batches of
 posts, gives a correlation of $r = 0.71$ between the two scores. Separately,
 the model rates each post on a 1--5 scale of \emph{ex-ante specifiability}:
@@ -547,19 +550,47 @@ summarizing back),
 illustrated with an unrelated business and leaving out techniques tailored to
 the test rubrics. The two test cases, a regional sales manager requesting a
 dashboard and a clinic front desk, are assigned in random order across Test~1
-and Test~2. Primary outcomes track actively elicited latent facts in the call
-transcript, while comparing latent against articulated items in the written
-specification provides a secondary check on spec carryover (though in a
-within-student design it does not rule out growing familiarity with the voice
-model or the task format).
+and Test~2.
 
-\begin{center}
-\medskip
-\fbox{\parbox{0.92\textwidth}{\centering\vspace{0.5em}
-\textbf{[Placeholder for Pilot 1 results]}
-\vspace{0.5em}}}
-\medskip
-\end{center}
+\begin{table}[!t]
+\centering
+\singlespacing
+\begin{threeparttable}
+\caption{\small Elicitation before and after training}
+\label{tab:pilot}
+\small
+\begin{tabular}{lccc}
+\toprule
+ & Before training & After training & Change \\
+\midrule
+Facts elicited (0--5)        & 0.86 & 2.29 & $+1.43$ \\
+                             &      &      & (1.02)  \\
+Question credit (0--5)       & 1.71 & 3.00 & $+1.29$ \\
+                             &      &      & (0.96)  \\
+Facts in written note (0--5) & 0.36 & 0.93 & $+0.57$ \\
+                             &      &      & (0.43)  \\
+\midrule
+Students                     & 7    & 7    &         \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[para,flushleft]\scriptsize
+\item \emph{Notes:} Graded by GPT-6.1~Sol. Before and after are two different test cases, each randomly assigned to either position. Dividing facts elicited by 5 gives $\hat\theta \in [0,1]$. Question credit awards 1 for a strong clarifying question and 0.5 for a partial question per latent fact, even if the fact was not fully disclosed. Standard errors of the student-level change in parentheses. Both cases received minor wording revisions during data collection; versions are pooled. A second model (MiniMax-M3.1-Flash) graded every call independently; it agreed on 69 of 70 fact classifications and gives a change in facts elicited of $+1.29$ (0.99).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\tabref{tab:pilot} reports preliminary results from the first seven students to
+complete the assignment, graded by GPT-6.1~Sol. Actively elicited latent facts
+(out of five) rise from 0.86 before practice to 2.29 after practice ($+1.43$,
+SE~1.02, or $+0.29$ on the 0--1 $\hat\theta$ scale), question credit---scoring
+strong and partial clarifying questions at~1 and~0.5---rises from 1.71 to 3.00
+($+1.29$, SE~0.96), and latent facts recorded in the post-call written note rise
+from 0.36 to 0.93 ($+0.57$, SE~0.43). An independent second grader
+(MiniMax-M3.1-Flash) agreed with GPT-6.1~Sol on 69 of 70 fact classifications
+and gives a change in elicited facts of $+1.29$ (SE~0.99). Because this
+within-student pilot has a small sample and cannot separate practice gains from
+growing familiarity with the voice model or task format, the field experiment
+compares randomized treatment and control arms.
 
 \subsection{Randomization, outcomes, and empirical strategy}\label{subsec:protocol}
 
