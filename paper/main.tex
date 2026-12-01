@@ -102,9 +102,9 @@ outlines a randomized field experiment that Aarti Malik and I plan to run in
 Punjab, India, together with a voice AI tool that plays a business owner to
 train and measure student developers' elicitation skill and our empirical
 strategy. In an initial validation with the first seven students to pilot the
-tool in our course, actively elicited latent facts rise from 0.86 to 2.29 out
-of five after practice ($+1.43$, SE~1.02), and an independent second grading
-model agrees on 69 of 70 fact classifications. In the field experiment, teams
+tool in our course, actively elicited latent facts rise from 1.14 to 2.71 out
+of five after roughly 35 minutes of practice ($+1.57$, SE~0.95), and an
+independent second grading model agrees on 66 of 70 fact classifications. In the field experiment, teams
 of college students build custom software for local businesses. Unlike in a typical
 freelance job, the teams build first, give the tool to the owner as a free
 trial, and ask for payment afterward. Agreeing on price after a trial lets
@@ -550,8 +550,8 @@ and Test~2.
 \toprule
  & Before training & After training & Change \\
 \midrule
-Facts elicited (0--5)        & 0.86 & 2.29 & $+1.43$ \\
-                             &      &      & (1.02)  \\
+Facts elicited (0--5)        & 1.14 & 2.71 & $+1.57$ \\
+                             &      &      & (0.95)  \\
 Question credit (0--5)       & 1.71 & 3.00 & $+1.29$ \\
                              &      &      & (0.96)  \\
 Facts in written note (0--5) & 0.36 & 0.93 & $+0.57$ \\
@@ -561,20 +561,22 @@ Students                     & 7    & 7    &         \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}[para,flushleft]\scriptsize
-\item \emph{Notes:} Graded by GPT-6.1~Sol. Before and after are two different test cases, each randomly assigned to either position. Dividing facts elicited by 5 gives $\hat\theta \in [0,1]$. Question credit awards 1 for a strong clarifying question and 0.5 for a partial question per latent fact, even if the fact was not fully disclosed. Standard errors of the student-level change in parentheses. Both cases received minor wording revisions during data collection; versions are pooled. A second model (MiniMax-M3.1-Flash) graded every call independently; it agreed on 69 of 70 fact classifications and gives a change in facts elicited of $+1.29$ (0.99).
+\item \emph{Notes:} Graded by GPT-6.1~Sol. Before and after are two different test cases, each randomly assigned to either position. Dividing facts elicited by 5 gives $\hat\theta \in [0,1]$. Question credit awards 1 for a strong clarifying question and 0.5 for a partial question per latent fact, even if the fact was not fully disclosed. Standard errors of the student-level change in parentheses. A second model (MiniMax-M3.1-Flash) graded every call independently; it agreed on 66 of 70 fact classifications and gives a gain of $+1.29$ (SE~0.87).
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
 
 Seven students have completed the assignment so far; \tabref{tab:pilot} reports
-their results, graded by GPT-6.1~Sol. Actively elicited latent facts
-(out of five) rise from 0.86 before practice to 2.29 after practice ($+1.43$,
-SE~1.02, or $+0.29$ on the 0--1 $\hat\theta$ scale), question credit---scoring
+their results, graded by GPT-6.1~Sol. Training took a median of 35 minutes
+(range 23--48), including the short written guide, two practice calls with
+written notes, and feedback after each call. Actively elicited latent facts
+(out of five) rise from 1.14 before practice to 2.71 after practice ($+1.57$,
+SE~0.95, or $+0.31$ on the 0--1 $\hat\theta$ scale), question credit---scoring
 strong and partial clarifying questions at~1 and~0.5---rises from 1.71 to 3.00
 ($+1.29$, SE~0.96), and latent facts recorded in the post-call written note rise
 from 0.36 to 0.93 ($+0.57$, SE~0.43). An independent second grader
-(MiniMax-M3.1-Flash) agreed with GPT-6.1~Sol on 69 of 70 fact classifications
-and gives a change in elicited facts of $+1.29$ (SE~0.99). Because this
+(MiniMax-M3.1-Flash) agreed with GPT-6.1~Sol on 66 of 70 fact classifications
+and gives a gain of $+1.29$ (SE~0.87). Because this
 within-student pilot has a small sample and cannot separate practice gains from
 growing familiarity with the voice model or task format, the field experiment
 compares randomized treatment and control arms.
